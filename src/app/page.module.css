@@ -1,0 +1,388 @@
+/* ── Hero ─────────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.heroBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Each crossfade slide layer */
+.heroSlide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Inner div gets the Ken Burns transform so the image zooms/pans */
+.heroSlideInner {
+  position: absolute;
+  inset: -8%; /* give a bit of extra room so zoom doesn't reveal edges */
+  will-change: transform;
+}
+
+.heroImg {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Dark gradient overlay — always on top of slides */
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    135deg,
+    rgba(15, 5, 3, 0.75) 0%,
+    rgba(70, 15, 30, 0.55) 50%,
+    rgba(15, 5, 3, 0.35) 100%
+  );
+  pointer-events: none;
+}
+
+/* Dot indicators */
+.heroDots {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.45rem;
+  z-index: 5;
+}
+
+.heroDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+.heroDot:hover {
+  background: rgba(255, 255, 255, 0.7);
+  transform: scale(1.2);
+}
+
+.heroDotActive {
+  background: #fff;
+  width: 22px;
+  border-radius: 4px;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 10;
+  padding-top: 8rem;
+  padding-bottom: 5rem;
+  max-width: 700px;
+}
+
+.heroLabel {
+  color: var(--color-primary-light) !important;
+  letter-spacing: 0.18em;
+}
+
+.heroTitle {
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.12;
+  color: #fff;
+  margin: 0.75rem 0 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.heroAccent {
+  background: linear-gradient(90deg, var(--color-primary-light), #f9d0a5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.heroSub {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.82);
+  line-height: 1.75;
+  margin-bottom: 2.25rem;
+  max-width: 540px;
+}
+
+.heroCtas {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+
+.stats {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.statNum {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.statLabel {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 0.04em;
+}
+
+/* ── Categories ───────────────────────────────────────────────── */
+.categories {
+  padding: 3.5rem 0;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.catGrid {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.catCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.25rem 1.75rem;
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  min-width: 120px;
+  transition: all 0.25s ease;
+  text-decoration: none;
+}
+
+.catCard:hover {
+  border-color: var(--color-primary);
+  background: rgba(200, 86, 107, 0.05);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.catIcon {
+  font-size: 1.8rem;
+}
+
+.catLabel {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* ── Featured Section ─────────────────────────────────────────── */
+.featuredSection {
+  padding: 5rem 0;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.viewAll {
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ── Promise Section ──────────────────────────────────────────── */
+.promise {
+  padding: 5rem 0;
+  background: var(--color-accent);
+}
+
+.promiseFlex {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.promiseImageWrap {
+  position: relative;
+  height: 520px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+}
+
+.promiseImage {
+  object-fit: cover;
+}
+
+/* .promiseContent — no extra styles needed */
+
+.promiseText {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+.perks {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin-bottom: 2.25rem;
+}
+
+.perk {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.perkIcon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.perkTitle {
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 0.1rem;
+}
+
+.perkDesc {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+}
+
+/* ── Testimonials ─────────────────────────────────────────────── */
+.testimonials {
+  padding: 5rem 0;
+}
+
+.testimonialsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.5rem;
+}
+
+.testimonialCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.testimonialText {
+  font-size: 0.97rem;
+  color: var(--color-text-muted);
+  line-height: 1.75;
+  font-style: italic;
+  margin-bottom: 1.5rem;
+}
+
+.testimonialMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.testimonialName {
+  font-weight: 700;
+  color: var(--color-text);
+  font-size: 0.95rem;
+}
+
+/* ── CTA Banner ───────────────────────────────────────────────── */
+.ctaBanner {
+  position: relative;
+  padding: 7rem 0;
+  text-align: center;
+}
+
+.ctaBannerBg {
+  position: absolute;
+  inset: 0;
+}
+
+.ctaBannerImg {
+  object-fit: cover;
+}
+
+.ctaBannerOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 5, 3, 0.68);
+}
+
+.ctaContent {
+  position: relative;
+  z-index: 2;
+}
+
+.ctaTitle {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 1rem;
+}
+
+.ctaSub {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 2rem;
+}
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .promiseFlex {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .promiseImageWrap {
+    height: 350px;
+  }
+}
+
+@media (max-width: 600px) {
+  .sectionHead {
+    flex-direction: column;
+  }
+
+  .stats {
+    gap: 1.2rem;
+  }
+}

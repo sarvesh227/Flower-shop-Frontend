@@ -1,0 +1,79 @@
+.section {
+  padding: 5rem 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--color-bg) 0%, #fdf0f3 100%);
+}
+
+.section .container {
+  margin-bottom: 2.5rem;
+}
+
+.carouselWrapper {
+  overflow: hidden;
+  /* let it bleed full width */
+  width: 100%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+.track {
+  display: flex;
+  gap: 1.2rem;
+  width: max-content;
+  animation: scroll 55s linear infinite;
+}
+
+.track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.slide {
+  flex-shrink: 0;
+  width: 260px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  text-decoration: none;
+  display: block;
+}
+
+.imageWrap {
+  position: relative;
+  width: 260px;
+  height: 320px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.slide:hover .image {
+  transform: scale(1.07);
+}
+
+.caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.5rem 1rem 1rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 100%);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.slide:hover .caption {
+  opacity: 1;
+}
