@@ -10,7 +10,6 @@ import styles from "./page.module.css";
 
 // All hero images to rotate through
 const HERO_IMAGES = [
-  "/images/flyer_image_front.webp",
   "/images/bouquet1.webp",
   "/images/bouquet8.webp",
   "/images/dual_bouquets.webp",
@@ -63,12 +62,13 @@ function HeroSlideshow() {
   useEffect(() => {
     timerRef.current = setInterval(advance, 5000);
     return () => clearInterval(timerRef.current);
-  }, [queue]);
+  }, [queue, index]);
 
   const currentSrc = queue[index];
   const kb = KB_VARIANTS[kbIdx];
 
   return (
+    <>
     <div className={styles.heroBg}>
       <AnimatePresence mode="sync">
         <motion.div
@@ -97,20 +97,21 @@ function HeroSlideshow() {
         </motion.div>
       </AnimatePresence>
 
-      {/* Dot indicators */}
-      <div className={styles.heroDots}>
-        {HERO_IMAGES.map((_, i) => (
-          <button
-            key={i}
-            className={`${styles.heroDot} ${i === index % HERO_IMAGES.length ? styles.heroDotActive : ""}`}
-            onClick={() => { setIndex(i); setKbIdx(Math.floor(Math.random() * KB_VARIANTS.length)); }}
-            aria-label={`Slide ${i + 1}`}
-          />
-        ))}
-      </div>
-
       <div className={styles.heroOverlay} />
     </div>
+    
+    {/* Dot indicators moved OUT of heroBg to be above heroContent */}
+    <div className={styles.heroDots}>
+      {HERO_IMAGES.map((_, i) => (
+        <button
+          key={i}
+          className={`${styles.heroDot} ${i === index % HERO_IMAGES.length ? styles.heroDotActive : ""}`}
+          onClick={() => { setIndex(i); setKbIdx(Math.floor(Math.random() * KB_VARIANTS.length)); }}
+          aria-label={`Slide ${i + 1}`}
+        />
+      ))}
+    </div>
+    </>
   );
 }
 
